@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Application Analyse Numérique</title>
+<link rel="stylesheet" href="kallo2.css">
+<script src="kallo3.js"></script>
+</head>
+<body>
+<div class="carte">
+  <h1>Bienvenue dans l'application de MKallo</h1>
+  <h2>Solveur Numérique de Systèmes Linéaires </h1>
+  <h2>Résolution par  LU, Cholesky, Jacobi et Gauss-Seidel </h2>
+
+  <div class="ligne">
+    <label for="tailleA">Taille de la matrice A (n) :</label>
+    <input type="number" id="tailleA" value="3" min="2" max="1000" style="width:75px;" onchange="syncTailleB()">
+    <span class="info-dim" id="dimA">Dimension : 3×3 </span>
+  </div>
+
+  <div class="ligne">
+    <label for="tailleB">Taille du vecteur B :</label>
+    <input type="number" id="tailleB" value="3" min="2" max="1000" style="width:75px;" onchange="syncTailleA()">
+    <button type="button" class="btn-gris" onclick="creerGrille()">Créer / Mettre à jour la grille</button>
+    <button type="button" class="btn-sombre" onclick="remplirZeros()">Mettre à 0</button>
+  </div>
+
+  <div class="ligne">
+    <label for="nbIter">Nombre d’itérations :</label>
+    <input type="number" id="nbIter" value="10" min="1" max="200" style="width:90px;">
+  </div>
+
+  <div class="cadre-grille">
+    <div class="titre-grille" id="titreGrille">Matrice A (3×3) &nbsp;|&nbsp; Vecteur B (taille 3)</div>
+    <div id="grille"></div>
+  </div>
+
+  <h5 >Veuillez cliquer sur la méthode de résolution souhaitée</h5>
+  <div class="boutons">
+    <button type="button" class="btn-bleu" onclick="calcLU()">Méthode LU</button>
+    <button type="button" class="btn-bleu" onclick="calcCholesky()">Méthode de Cholesky</button>
+    <button type="button" class="btn-bleu" onclick="calcJacobi()">Méthode de Jacobi</button>
+    <button type="button" class="btn-bleu" onclick="calcGS()">Méthode de Gauss-Seidel</button>
+    <button type="button" class="btn-sombre" onclick="effacer()">Effacer</button>
+  </div>
+
+  <h3>Résultats :</h3>
+  <pre id="res"></pre>
+</div>
+</body>
+</html>
